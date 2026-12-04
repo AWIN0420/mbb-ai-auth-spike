@@ -11,112 +11,40 @@
     .note { font-size: 15px; color: #9a3b00; }
     button.act { font-size: 20px; padding: 12px 18px; margin: 6px 6px 6px 0; border-radius: 10px;
                  border: 2px solid #0b5e5a; background: #e4f1ef; }
-    #out, #menuStatus { margin-top: 14px; padding: 12px; border-radius: 10px; background: #f4f4f4; white-space: pre-wrap; }
-    #menu { margin-top: 14px; }
-    #menu h2 { font-size: 21px; color: #0b5e5a; margin: 8px 0; }
-    .tip { font-size: 16px; line-height: 1.6; padding: 12px; border-radius: 10px;
-           background: #fff6e5; border: 1px solid #e0b36b; margin-bottom: 10px; }
-    a.skill { display: block; font-size: 21px; padding: 16px 18px; margin: 10px 0; border-radius: 12px;
-              border: 2px solid #0b5e5a; background: #e4f1ef; color: #0b3f3c; text-decoration: none; }
-    details.tools { margin-top: 28px; padding: 10px; border: 1px dashed #999; border-radius: 10px; }
-    details.tools summary { font-size: 16px; color: #555; cursor: pointer; }
-    .toolnote { font-size: 14px; color: #555; }
+    #out { margin-top: 14px; padding: 12px; border-radius: 10px; background: #f4f4f4; white-space: pre-wrap; }
   </style>
 </head>
 <body>
   <h1>MBB AI 百寶箱｜授權技術驗證</h1>
-  <p class="note">測試版 V0.3 候選版：只用測試帳號，不會呼叫 AI，也不會保存資料。</p>
+  <p class="note">測試版 V0.2：只用測試帳號，不會呼叫 AI，也不會保存資料。</p>
 
   <div id="signin"></div>
-  <div id="menuStatus">請先使用 Google 帳戶登入。</div>
 
-  <!-- 三關選單：登入且入口授權檢查通過後才顯示 -->
-  <div id="menu" hidden>
-    <h2>請選擇要使用的 AI 教練</h2>
-    <div class="tip">
-      ⚠️ 這裡有兩層檢查：<br>
-      ① 本頁的入口授權：已通過。<br>
-      ② Gemini 技能本身的分享權限：要在開啟技能時另外確認。<br>
-      開啟技能時，請使用<b>已獲得技能分享權限的 Google 帳號</b>（通常就是剛才登入的帳號）。
-      如果 Gemini 顯示沒有權限，請切換成正確的帳號，或洽助教。
-    </div>
-    <a class="skill" id="skill1" target="_blank" rel="noopener">🏡 1. 姊妹生活百寶箱</a>
-    <a class="skill" id="skill2" target="_blank" rel="noopener">🛍️ 2. 姊妹行銷小秘書</a>
-    <a class="skill" id="skill3" target="_blank" rel="noopener">💬 3. 高情商聊天軍師</a>
-  </div>
-
-  <!-- 測試工具區：沿用 V0.2 的測試按鈕，僅供技術測試，與任何權限控管無關 -->
-  <details class="tools">
-    <summary>測試工具區（技術測試用途）</summary>
-    <p class="toolnote">以下按鈕只用來測試入口授權流程（V0.2 原有功能），不是權限控管，也不影響三關選單或 Gemini 技能。</p>
-    <p>
-      <button class="act" onclick="send('2｜姊妹行銷小秘書')">2｜姊妹行銷小秘書</button>
-      <button class="act" onclick="send('0｜返回上一層')">0｜返回上一層</button>
-      <button class="act" onclick="send('00｜返回三關總選單')">00｜返回三關總選單</button>
-    </p>
-    <p>
-      <button class="act" onclick="call('', '無憑證測試')">測試：不帶登入憑證</button>
-      <button class="act" onclick="call('eyJhbGciOiJSUzI1NiJ9.fake.signature', '偽造測試')">測試：偽造登入憑證</button>
-    </p>
-    <div id="out">尚未測試。</div>
-  </details>
+  <p>
+    <button class="act" onclick="send('2｜姊妹行銷小秘書')">2｜姊妹行銷小秘書</button>
+    <button class="act" onclick="send('0｜返回上一層')">0｜返回上一層</button>
+    <button class="act" onclick="send('00｜返回三關總選單')">00｜返回三關總選單</button>
+  </p>
+  <p>
+    <button class="act" onclick="call('', '無憑證測試')">測試：不帶登入憑證</button>
+    <button class="act" onclick="call('eyJhbGciOiJSUzI1NiJ9.fake.signature', '偽造測試')">測試：偽造登入憑證</button>
+  </p>
+  <div id="out">尚未登入。</div>
 
   <script>
     // ===== 設定區：只放公開資訊，不放提示詞、金鑰或授權名單 =====
     var CLIENT_ID = '98010619594-mde3as5ijcruh0nvf20bb4cqtkdupsb1.apps.googleusercontent.com';
     var API_URL   = 'https://script.google.com/macros/s/AKfycbxjrXE1gLyw_cJHr4ZjYxB16ovBz5awihuHrMBif_u1S4Wxq48-YflKLsCQp-d90H6fZw/exec';
-    // 三關 Gemini 技能分享連結（2026-12-04 提供；公開網址，是否能使用由 Gemini 分享權限決定）
-    var SKILL_URLS = {
-      skill1: 'https://gemini.google.com/customize/skills/d/1L-OYH5mSpKW2wepd3QROVLpz21mLh8a3?usp=sharing',
-      skill2: 'https://gemini.google.com/customize/skills/d/13wip1LbxfwxbsLzlZScs79ATdIyLDg77?usp=sharing',
-      skill3: 'https://gemini.google.com/customize/skills/d/1BsP1ZVRgmv1PGyvQgDtWZREaBAD7Bo9N?usp=sharing'
-    };
     // ==========================================================
 
     var idToken = '';
     function show(t) { document.getElementById('out').textContent = t; }
-    function menuStatus(t) { document.getElementById('menuStatus').textContent = t; }
     function initGis() {
       google.accounts.id.initialize({ client_id: CLIENT_ID, callback: onSignIn, auto_select: false });
       google.accounts.id.renderButton(document.getElementById('signin'),
         { type: 'standard', size: 'large', text: 'signin_with', locale: 'zh-TW' });
     }
-    function onSignIn(resp) {
-      idToken = resp.credential || '';
-      show('已取得登入憑證，可使用上方測試按鈕。');
-      checkMenu();
-    }
-
-    // ---- 三關選單：沿用既有後端授權檢查，通過才顯示 ----
-    function hideMenu() {
-      document.getElementById('menu').hidden = true;
-      for (var k in SKILL_URLS) { document.getElementById(k).removeAttribute('href'); }
-    }
-    function showMenu() {
-      for (var k in SKILL_URLS) { document.getElementById(k).href = SKILL_URLS[k]; }
-      document.getElementById('menu').hidden = false;
-    }
-    function checkMenu() {
-      hideMenu();
-      if (!idToken) { menuStatus('請先使用 Google 帳戶登入。'); return; }
-      menuStatus('正在檢查入口授權…');
-      fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                       body: JSON.stringify({ idToken: idToken, action: '進入三關選單' }) })
-        .then(function (res) { return res.json(); })
-        .then(function (r) {
-          if (r && r.ok === true) {
-            menuStatus('✅ 入口授權通過\n帳號：' + r.email + '\n失效日：' + r.expire + '\n檢查時間：' + r.checkedAt);
-            showMenu();
-          } else {
-            hideMenu();
-            menuStatus('⛔ 入口授權未通過：' + ((r && r.reason) || '未知原因') + (r && r.email ? '\n帳號：' + r.email : '')
-                       + '\n如需協助，請洽助教。');
-          }
-        })
-        .catch(function (e) { hideMenu(); menuStatus('⚠️ 連線錯誤，請稍後重新登入：' + e.message); });
-    }
-
-    // ---- 測試工具區：V0.2 原有程式，未變更 ----
+    function onSignIn(resp) { idToken = resp.credential || ''; show('已取得登入憑證，請按上方按鈕測試。'); }
     function render(r) {
       show(r.ok ? ('✅ ' + r.message + '\n帳號：' + r.email + '\n失效日：' + r.expire + '\n檢查時間：' + r.checkedAt)
                 : ('⛔ 已阻擋：' + r.reason + (r.email ? '\n帳號：' + r.email : '')));
